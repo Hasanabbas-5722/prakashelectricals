@@ -1,26 +1,218 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Visiting Card Brand Theme — Prakash Electrical & Industrial Supplies */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Visiting Card Brand Colors */
+  --color-brand-green: #2c6040;
+  --color-brand-green-dark: #1f4a30;
+  --color-brand-green-deep: #183825;
+  --color-brand-green-light: #3b7b53;
+  --color-brand-green-soft: #eaf1ec;
+
+  --color-brand-gold: #e9c43f;
+  --color-brand-gold-bright: #f2ce47;
+  --color-brand-gold-dark: #c9a11e;
+
+  --color-brand-charcoal: #4b504c;
+  --color-brand-ink: #1e2620;
+  --color-brand-muted: #626a64;
+  --color-brand-surface: #f4f7f5;
+  --color-brand-border: #d7e1da;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #f4f7f5;
+  --foreground: #1e2620;
+  --brand-green: #2c6040;
+  --brand-green-dark: #1f4a30;
+  --brand-green-deep: #183825;
+  --brand-gold: #e9c43f;
+  --brand-gold-bright: #f2ce47;
+  --brand-charcoal: #4b504c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #eaf1ec;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c6040;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1f4a30;
+}
+
+/* Glassmorphism utility (crisp visiting-card frosted white) */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(44, 96, 64, 0.14);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(44, 96, 64, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(24, 56, 37, 0.08);
+}
+
+/* Brand glow / elevation effects */
+.glow-green {
+  box-shadow: 0 8px 28px rgba(44, 96, 64, 0.25);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(233, 196, 63, 0.35), 0 0 40px rgba(233, 196, 63, 0.15);
+}
+
+.text-glow {
+  text-shadow: 0 2px 14px rgba(44, 96, 64, 0.12);
+}
+
+/* Subtle architectural facet pattern inspired by visiting card background */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(44, 96, 64, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 96, 64, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Card-facet subtle geometric background */
+.card-facet-bg {
+  background-image:
+    linear-gradient(125deg, rgba(44, 96, 64, 0.04) 0%, transparent 45%),
+    linear-gradient(305deg, rgba(233, 196, 63, 0.06) 0%, transparent 40%);
+}
+
+/* Animated gradient border */
+@keyframes border-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-border {
+  background: linear-gradient(90deg, #2c6040, #e9c43f, #1f4a30, #2c6040);
+  background-size: 200% auto;
+  animation: border-rotate 3s ease infinite;
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(233, 196, 63, 0.18) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Product card hover */
+.product-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Line clamp */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Three.js Canvas */
+canvas {
+  touch-action: none;
+}
+
+/* Loading spinner */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* Section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(44, 96, 64, 0.2),
+    rgba(233, 196, 63, 0.45),
+    rgba(44, 96, 64, 0.2),
+    transparent
+  );
+}
+
+/* Input focus glow */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(44, 96, 64, 0.15);
+}
+
+/* Responsive canvas container */
+.canvas-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hide scrollbar for horizontal scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
